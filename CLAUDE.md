@@ -31,8 +31,8 @@
 ## A3. Business details (single source of truth: `src/config/site.ts`)
 | Item | Value |
 |---|---|
-| Public email | `thestandardsolutions01@gmail.com` (personal Gmail and the earlier `tss01@` address must NOT appear anywhere) |
-| WhatsApp / phone | +92 324 344 8929 (the old 0336 number must NOT appear anywhere) |
+| Emails (CR-006) | Domain mailboxes only (`EMAILS` in `site.ts`): **info@** contact page + footer · **privacy@** Privacy Policy + Terms · **billing@** Refund Policy + invoice questions · **support@** Complaints + fallback for any service · **formations@** / **bookkeeping@** / **fpa@** per service on the Pricing page · **developer@** security.txt. The Gmail address must NOT appear anywhere (build check) |
+| WhatsApp (CR-006) | **Linked only, never shown as text** — no phone number anywhere on the site (build check). Number lives only in `site.ts` → `whatsappDigits` |
 | Public location | Islamabad, Pakistan (**full address only on Privacy/Terms pages**) |
 | Full address (policies only) | 76-B, Street 19, Gulzar-e-Quaid, Rawalpindi, Pakistan |
 | Legal form | Sole proprietorship, registration no. D483246-0 |
@@ -50,6 +50,8 @@
 ## A5. Content decisions (override Part B §3, §8)
 - **Pricing:** every service shows **"Contact for pricing"** — no `[PRICE]` placeholders.
 - **Contact:** no embedded form / form endpoint. Buttons link to the Google Form, Google Calendar, WhatsApp and email.
+- **Footer (CR-006):** columns brand · Services · Policies · Company; under Company a "Contact" heading with email + WhatsApp icon links and "Islamabad, Pakistan".
+- **Card payments (CR-006):** enabled through Safepay; Pricing page lists Visa, Mastercard, American Express, UnionPay (`PAYMENTS.cards`); the payment link is sent with each invoice.
 - **Button labels (CR-003):** "Book a Strategy Call" (Google Calendar) and "Let's Chat" (WhatsApp, same icon, no word "WhatsApp" on the button). **No "free" on any button**; descriptions may say "free 30-minute strategy call". Floating chat button is monochrome dark grey.
 - **About page:** written from the **company's perspective**, with a short leadership section for the founder's credentials.
 - **Testimonials:** stored in `src/data/testimonials.ts` with `approved: false`. The section is hidden until at least one real, client-approved quote is set to `approved: true`.
@@ -73,7 +75,7 @@
 - See `docs/SECURITY.md` for the full list, including what the owner should do on their accounts.
 
 ## A8. Automatic checks (run on every build — Cloudflare won't publish if they fail)
-Banned wording · broken internal links · exactly one H1 per page · title ≤ 60 chars · description ≤ 155 chars · external links open in a new tab safely · warning for visible `[PLACEHOLDER]` text.
+Banned wording · no phone number as text · no Gmail address · broken internal links · exactly one H1 per page · title ≤ 60 chars · description ≤ 155 chars · external links open in a new tab safely · warning for visible `[PLACEHOLDER]` text.
 
 ---
 

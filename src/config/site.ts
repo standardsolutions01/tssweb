@@ -29,12 +29,30 @@ export const SITE = {
   yearsExperience: '8+',
 };
 
+/**
+ * Mailboxes on our own domain (Cloudflare Email Routing forwards them to the
+ * business Gmail inbox). The Gmail address itself must never appear on the site.
+ */
+const domain = 'thestandardsolutions.com';
+export const EMAILS = {
+  info: `info@${domain}`, //            general contact (contact page, footer)
+  support: `support@${domain}`, //      complaints; fallback for any service
+  privacy: `privacy@${domain}`, //      Privacy Policy + Terms of Service
+  billing: `billing@${domain}`, //      Refund Policy, invoices and payments
+  formations: `formations@${domain}`, // UK, US and Pakistan company formation
+  bookkeeping: `bookkeeping@${domain}`,
+  fpa: `fpa@${domain}`, //              financial models + fractional CFO
+  developer: `developer@${domain}`, //  website security reports (security.txt)
+};
+
 export const CONTACT = {
-  /** Public email — shown on the site and in the policies */
-  email: 'thestandardsolutions01@gmail.com',
-  /** WhatsApp / phone number as people should SEE it */
-  phoneDisplay: '+92 324 344 8929',
-  /** Same number for links: digits only, with country code, no "+" or spaces */
+  /** Main public email (contact page, footer, Google data) */
+  email: EMAILS.info,
+  /**
+   * WhatsApp number for LINKS ONLY: digits, country code, no "+" or spaces.
+   * Owner's rule (CR-006): the number itself is never shown as text on the site
+   * (the build checks fail if it is).
+   */
   whatsappDigits: '923243448929',
   /** Message pre-filled when someone taps the WhatsApp button */
   whatsappMessage: 'Hello TSS, I would like to discuss your services.',
@@ -71,10 +89,16 @@ export const LINKS = {
   instagram: '',
 };
 
-/** Card payments (Safepay) — switch to true and add the link when ready */
+/** Card payments (Safepay) — the payment link is sent with each invoice */
 export const PAYMENTS = {
-  safepayEnabled: false,
-  safepayLink: '',
+  cardsEnabled: true,
+  /** Only cards confirmed on the TSS Safepay account. Logos: public/images/cards/ */
+  cards: [
+    { name: 'Visa', logo: '/images/cards/visa.svg' },
+    { name: 'Mastercard', logo: '/images/cards/mastercard.svg' },
+    { name: 'American Express', logo: '/images/cards/amex.svg' },
+    { name: 'UnionPay', logo: '/images/cards/unionpay.svg' },
+  ],
 };
 
 /** Helper: full WhatsApp click-to-chat link */

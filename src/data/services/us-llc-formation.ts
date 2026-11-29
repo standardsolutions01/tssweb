@@ -33,6 +33,7 @@ const service: Service = {
     { title: 'State filing', text: 'We prepare and file your formation documents via our partner.' },
     { title: 'EIN & handover', text: 'We support your EIN application and hand over documents and next steps.' },
   ],
+  email: 'formations',
   pricingNote: 'Fixed one-time fee depending on the state chosen. State filing and partner fees are passed on at cost.',
   faqs: [
     { q: 'Can a non-US resident form an LLC?', a: 'Yes. US states generally do not require LLC members or managers to be US citizens or residents. You will need a registered agent with an address in the formation state, which we arrange via our partner.' },

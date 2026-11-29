@@ -31,6 +31,7 @@ const service: Service = {
     { title: 'Proposal', text: 'A monthly retainer based on the days and scope you need.' },
     { title: 'Ongoing partnership', text: 'Regular reporting, reviews and a finance partner on call.' },
   ],
+  email: 'fpa',
   pricingNote: 'Monthly retainer based on scope and time commitment.',
   faqs: [
     { q: 'What is a fractional CFO?', a: 'A fractional CFO is a senior finance professional who works with your business part-time — for a set number of days or hours each month — giving you strategic finance support without the cost of a full-time hire.' },

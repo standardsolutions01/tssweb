@@ -40,7 +40,7 @@
 | ☐ | Action |
 |---|---|
 | ☐ | Use a **password manager** (e.g. Bitwarden, 1Password) and a **unique** password for every account |
-| ☐ | Turn on **2FA with an authenticator app or passkey** (not SMS if avoidable) for: **GitHub**, **Cloudflare**, **Google account (thestandardsolutions01@gmail.com)**, **domain registrar**, **WhatsApp** |
+| ☐ | Turn on **2FA with an authenticator app or passkey** (not SMS if avoidable) for: **GitHub**, **Cloudflare**, **the business Google (Gmail) account**, **domain registrar**, **WhatsApp** |
 | ☐ | Save each account's **recovery codes** offline (printed or in the password manager) |
 
 ### 2. GitHub (`github.com/standardsolutions01/tssweb` → Settings)
@@ -58,9 +58,9 @@
 | ☐ | 2FA on (My Profile → Authentication) |
 | ☐ | SSL/TLS **Full (strict)**, **Always Use HTTPS**, **Min TLS 1.2**, **DNSSEC on**, **Bot Fight Mode on** (see `docs/DEPLOYMENT.md` 3d) |
 | ☐ | **Domain auto-renew ON** and **registrar lock ON** (wherever the domain was bought) |
-| ☐ | **Stop email spoofing:** while no `@thestandardsolutions.com` mailbox exists, add two DNS TXT records — Name `@`, Content `v=spf1 -all` and Name `_dmarc`, Content `v=DMARC1; p=reject;` (⚠️ change these if you later set up domain email) |
+| ✅ | **Email anti-spoofing (SPF):** keep exactly ONE SPF record — the one Cloudflare Email Routing created: `v=spf1 include:_spf.mx.cloudflare.net ~all` (confirmed 29 Nov 2026). Never add a second `v=spf1` record. Replies currently go out from Gmail, so nothing else is needed. ⚠️ Before ever sending mail *as* an `@thestandardsolutions.com` address, ask Claude: SPF/DMARC must be updated first or that mail will be rejected |
 
-### 4. Google (thestandardsolutions01@gmail.com)
+### 4. Google (the business Gmail account)
 | ☐ | Action |
 |---|---|
 | ☐ | 2-Step Verification on; run Google's **Security Checkup** |
@@ -70,7 +70,7 @@
 ### 5. WhatsApp
 | ☐ | Action |
 |---|---|
-| ☐ | Use **WhatsApp Business** for +92 324 344 8929 |
+| ☐ | Use **WhatsApp Business** for the business number |
 | ☐ | Settings → Account → **Two-step verification** → set a PIN |
 
 ---

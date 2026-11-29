@@ -26,6 +26,8 @@ export interface Service {
   whoFor: string[];
   included: { title: string; text: string }[];
   process: { title: string; text: string }[];
+  /** Mailbox for this service, shown on the Pricing page (key of EMAILS in src/config/site.ts) */
+  email: 'formations' | 'bookkeeping' | 'fpa' | 'support';
   /** Short line shown in the pricing box */
   pricingNote: string;
   faqs: { q: string; a: string }[];

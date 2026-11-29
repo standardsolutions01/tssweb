@@ -33,6 +33,7 @@ const service: Service = {
     { title: 'Preparation & ID checks', text: 'We prepare documents and guide directors through verification.' },
     { title: 'Filing & handover', text: 'Our partner files with Companies House; you receive all documents and next steps.' },
   ],
+  email: 'formations',
   pricingNote: 'Fixed one-time fee, quoted after a short strategy call. Official government fees are passed on at cost.',
   faqs: [
     { q: 'Can I form a UK company if I live in Pakistan?', a: 'Yes. There is no UK residency or nationality requirement for directors or shareholders of a UK private limited company. You will need a UK registered office address, and each director and PSC must complete identity verification.' },

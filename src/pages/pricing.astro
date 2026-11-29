@@ -6,15 +6,20 @@ import CtaBand from '../components/CtaBand.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import { LINKS, PAYMENTS } from '../config/site';
+import { LINKS, PAYMENTS, EMAILS } from '../config/site';
 import { SERVICES } from '../data/services';
 import { faqSchema } from '../lib/schema';
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Pricing', href: '/pricing/' }];
+// "Visa, Mastercard, American Express or UnionPay"
+const cardNames = PAYMENTS.cards.map((c) => c.name);
+const cardList = cardNames.length > 1
+  ? `${cardNames.slice(0, -1).join(', ')} or ${cardNames.at(-1)}`
+  : cardNames.join('');
 const faqs = [
   { q: 'Why don\'t you publish fixed prices?', a: 'Every business is different. Formation costs depend on the country, state and structure, and accounting fees depend on transaction volume and complexity. A short conversation lets us give you an accurate, fixed quote instead of a misleading "from" price.' },
   { q: 'Are government and partner fees included?', a: 'Official fees (for example Companies House, US state or SECP fees) and third-party partner fees are shown separately in your quote and passed on at cost.' },
-  { q: 'How do I pay?', a: 'We send an invoice with payment details. For one-time setup services we ask for 60% in advance and 40% on completion. Card payments will be available soon.' },
+  { q: 'How do I pay?', a: `We send an invoice with payment details. You can pay by bank transfer, or by card (${cardList}) using the secure payment link on your invoice. For one-time setup services we ask for 60% in advance and 40% on completion.` },
   { q: 'Is the strategy call really free?', a: 'Yes. The 30-minute strategy call is free and there is no obligation to go ahead.' },
 ];
 ---
@@ -43,7 +48,10 @@ const faqs = [
         {SERVICES.map((s) => (
           <div class="row" role="row">
             <div role="cell" class="svc"><a href={`/${s.slug}/`}>{s.name}</a><span class="muted">{s.isSetupService ? 'One-time fee' : 'Monthly fee'}</span></div>
-            <div role="cell" class="price">Contact for pricing</div>
+            <div role="cell" class="price">
+              <span>Contact for pricing</span>
+              <a class="svc-email" href={`mailto:${EMAILS[s.email]}`}><Icon name="mail" />{EMAILS[s.email]}</a>
+            </div>
           </div>
         ))}
       </div>
@@ -64,10 +72,16 @@ const faqs = [
         <h2 class="h3">Ways to pay</h2>
         <ul class="ticks">
           <li>Bank transfer — details are on your invoice.</li>
-          {PAYMENTS.safepayEnabled && PAYMENTS.safepayLink
-            ? <li><ExternalLink href={PAYMENTS.safepayLink}>Pay by card (Safepay)</ExternalLink></li>
-            : <li>Card payments via Safepay — <em>coming soon</em>.</li>}
+          {PAYMENTS.cardsEnabled && (
+            <li>
+              Card — secure payment link on your invoice.
+              <ul class="cards" aria-label="Cards accepted">
+                {PAYMENTS.cards.map((c) => <li><img src={c.logo} alt={c.name} title={c.name} width="60" height="38" loading="lazy" /></li>)}
+              </ul>
+            </li>
+          )}
         </ul>
+        <p class="billing">Questions about an invoice or payment? <a href={`mailto:${EMAILS.billing}`}>{EMAILS.billing}</a></p>
       </div>
     </div>
   </section>
@@ -86,5 +100,14 @@ const faqs = [
   .svc a { font-weight: 600; font-size: 1.08rem; text-decoration: none; color: var(--ink); }
   .svc a:hover { color: var(--brand-blue); }
   .svc .muted { font-size: .9rem; }
-  .price { font-weight: 600; color: var(--brand-blue); }
+  .price { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-weight: 600; color: var(--brand-blue); }
+  .svc-email { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: .92rem; color: var(--ink-soft); text-decoration: none; overflow-wrap: anywhere; }
+  .svc-email:hover { color: var(--brand-blue); text-decoration: underline; }
+  .svc-email :global(svg) { width: 16px; height: 16px; flex: none; }
+  @media (max-width: 640px) { .price { align-items: flex-start; } }
+  .cards { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 12px 0 0; }
+  .cards li { padding: 0; }
+  .cards li::before { display: none; }
+  .cards img { display: block; width: 60px; height: 38px; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); }
+  .billing { margin: 16px 0 0; font-size: .95rem; color: var(--ink-soft); }
 </style>

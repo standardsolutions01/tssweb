@@ -23,7 +23,6 @@ export function organizationSchema() {
     logo: abs('/images/logo-full.png'),
     image: abs('/images/og-image.png'),
     email: CONTACT.email,
-    telephone: CONTACT.phoneDisplay.replace(/\s/g, ''),
     address: {
       '@type': 'PostalAddress',
       addressLocality: CONTACT.city,

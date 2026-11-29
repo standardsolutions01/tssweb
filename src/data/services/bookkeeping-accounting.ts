@@ -33,6 +33,7 @@ const service: Service = {
     { title: 'Onboarding', text: 'Secure access, chart of accounts review and any clean-up.' },
     { title: 'Monthly cycle', text: 'Books closed and reports sent on an agreed date each month.' },
   ],
+  email: 'bookkeeping',
   pricingNote: 'Monthly fee based on transaction volume and scope. Clean-up work is quoted separately.',
   faqs: [
     { q: 'Which accounting software do you work with?', a: 'We work in Xero, QuickBooks Online and Zoho Books, and can support MYOB, FreshBooks and common add-ons such as Bill.com, Ramp, Expensify and Stripe. Our team includes a Certified Xero Advisor and an Advanced QuickBooks ProAdvisor.' },
