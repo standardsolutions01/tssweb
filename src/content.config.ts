@@ -31,7 +31,7 @@ const blog = defineCollection({
  * Policies (Terms, Privacy, Refund, Complaints) live in src/content/policies/.
  * They are the owner's approved wording — edit with care.
  * Contact details are written as tokens so they always match src/config/site.ts:
- *   {{EMAIL}}  {{PHONE}}  {{ADDRESS}}  {{PRINCIPAL}}
+ *   {{EMAIL}} (that policy's mailbox)  {{WHATSAPP}} (chat link)  {{ADDRESS}}  {{PRINCIPAL}}
  */
 const policies = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/policies' }),

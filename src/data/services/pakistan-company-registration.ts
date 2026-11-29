@@ -33,6 +33,7 @@ const service: Service = {
     { title: 'Name & incorporation', text: 'We reserve the name and file incorporation with SECP.' },
     { title: 'NTN & handover', text: 'We complete FBR registration and hand over all documents.' },
   ],
+  email: 'formations',
   pricingNote: 'Fixed one-time fee depending on structure. SECP and other official fees are passed on at cost.',
   faqs: [
     { q: 'How long does SECP company registration take?', a: 'Timelines depend on name approval and document completeness. Online incorporation is often completed within a few working days once all documents are in order. We give you a realistic timeline at the start.' },

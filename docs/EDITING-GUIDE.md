@@ -9,7 +9,10 @@
 
 | I want to change… | Edit this file | Time |
 |---|---|---|
-| Email, WhatsApp number, location | `src/config/site.ts` → `CONTACT` | 1 min |
+| Mailboxes (info@, privacy@, billing@, per-service emails…) | `src/config/site.ts` → `EMAILS` | 1 min |
+| WhatsApp number (used in links only, never shown), location | `src/config/site.ts` → `CONTACT` | 1 min |
+| Which email a service shows on the Pricing page | `src/data/services/<service>.ts` → `email` | 1 min |
+| Cards listed on the Pricing page | `src/config/site.ts` → `PAYMENTS.cards` | 1 min |
 | Booking (Calendar) or enquiry (Form) link | `src/config/site.ts` → `LINKS` | 1 min |
 | Add LinkedIn / Facebook / Instagram | `src/config/site.ts` → `LINKS` (leave `''` to hide) | 1 min |
 | Address / registration no. on policies | `src/config/site.ts` → `LEGAL` | 1 min |

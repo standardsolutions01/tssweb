@@ -10,7 +10,9 @@
  *     meta description ≤ 155 characters.
  *  4. External links — every link to another website must open in a
  *     new tab with rel="noopener noreferrer" (owner's rule + security).
- *  5. Unfinished placeholders — warns (does not fail) if "[PLACEHOLDER]"
+ *  5. Owner's contact rules (CR-006) — no phone number shown as text
+ *     (WhatsApp is linked, never printed) and no personal Gmail address.
+ *  6. Unfinished placeholders — warns (does not fail) if "[PLACEHOLDER]"
  *     text is visible on any page.
  */
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
@@ -57,6 +59,14 @@ for (const file of files) {
     }
   }
 
+  // 5. Contact rules: no phone number as visible text, no Gmail address anywhere
+  if (/\+\s?92[\s\d-]{6,}|\b0?3\d{2}[\s-]?\d{7}\b|\b3\d{2}\s?\d{3}\s?\d{4}\b/.test(visibleText)) {
+    errors.push(`${page}: a phone number is shown as text — link to WhatsApp instead (CR-006)`);
+  }
+  if (/gmail\.com/i.test(html)) {
+    errors.push(`${page}: a Gmail address appears — use the @thestandardsolutions.com mailboxes (CR-006)`);
+  }
+
   // 3. SEO basics
   if (!page.startsWith('/404')) {
     const h1s = (html.match(/<h1[\s>]/g) || []).length;
@@ -69,7 +79,7 @@ for (const file of files) {
     else if (desc.length > 155) errors.push(`${page}: description is ${desc.length} characters (max 155)`);
   }
 
-  // 5. Placeholders (warning only)
+  // 6. Placeholders (warning only)
   if (/\[PLACEHOLDER\]/.test(visibleText)) warnings.push(`${page}: contains [PLACEHOLDER] text`);
 }
 

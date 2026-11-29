@@ -1,7 +1,12 @@
 ---
+/**
+ * SITE FOOTER — columns: brand · Services · Policies · Company (+ Contact icons).
+ * Owner's rules (CR-006): no phone number as text; contact by icon links only.
+ */
 import { SITE, CONTACT, LINKS, DISCLAIMER, NAV, whatsappUrl } from '../config/site';
 import { SERVICES } from '../data/services';
 import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 const socials = [
   { label: 'LinkedIn', href: LINKS.linkedinCompany },
@@ -21,12 +26,6 @@ const socials = [
       <ul>{SERVICES.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}</ul>
     </div>
     <div>
-      <p class="head">Company</p>
-      <ul>
-        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-      </ul>
-    </div>
-    <div>
       <p class="head">Policies</p>
       <ul>
         <li><a href="/terms/">Terms of Service</a></li>
@@ -36,14 +35,17 @@ const socials = [
       </ul>
     </div>
     <div>
-      <p class="head">Contact</p>
+      <p class="head">Company</p>
       <ul>
-        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-        <li><ExternalLink href={whatsappUrl}>WhatsApp {CONTACT.phoneDisplay}</ExternalLink></li>
-        <li>{CONTACT.locationPublic}</li>
-        <li><ExternalLink href={LINKS.booking}>Book a strategy call</ExternalLink></li>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
         {socials.map((s) => <li><ExternalLink href={s.href}>{s.label}</ExternalLink></li>)}
       </ul>
+      <p class="head contact-head">Contact</p>
+      <div class="icons">
+        <a class="icon-link" href={`mailto:${CONTACT.email}`} aria-label={`Email us at ${CONTACT.email}`} title="Email us"><Icon name="mail" /></a>
+        <a class="icon-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)" title="Chat on WhatsApp"><Icon name="whatsapp" /></a>
+      </div>
+      <p class="city">{CONTACT.locationPublic}</p>
     </div>
   </div>
   <div class="container legal">
@@ -65,4 +67,13 @@ const socials = [
   .legal { border-top: 1px solid rgba(255,255,255,.12); margin-top: 44px; padding-top: 24px; font-size: .85rem; color: #93a0b2; }
   .legal p { margin: 0 0 8px; }
   .disclaimer { max-width: 820px; }
+  .contact-head { margin-top: 28px; }
+  .icons { display: flex; gap: 12px; }
+  .icon-link {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(255,255,255,.25); color: var(--footer-ink);
+  }
+  .site-footer .icon-link:hover { color: #fff; border-color: #fff; text-decoration: none; }
+  .icon-link :global(svg) { width: 20px; height: 20px; }
+  .city { margin: 14px 0 0; font-size: .9rem; color: #93a0b2; }
 </style>

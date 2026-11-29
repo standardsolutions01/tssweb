@@ -8,7 +8,6 @@
 | ☐ | Item | Where it's used | Current state |
 |---|---|---|---|
 | ☐ | **Testimonials ×3+** (real quotes + written permission) | Home page | 5 placeholders in `src/data/testimonials.ts` (IB Innovators Ltd, Apps Archs LLC, Techno Pross LLC, Boost Social Technologies, 6Hexa); section hidden until approved |
-| ☐ | **Safepay card payments** link | Pricing page | Shows "coming soon" — set `PAYMENTS` in `src/config/site.ts` |
 | ☐ | **Social profiles** (LinkedIn company page, etc.) | Footer | Hidden until links are added in `LINKS` |
 | ☐ | **Logo as SVG** (optional, sharper) | Header, footer | PNG/WebP from owner-supplied files |
 | ☐ | **Google Form questions** review (owner edits in Google Forms) | Enquiry buttons | Live link in place |
@@ -18,11 +17,11 @@
 
 | Item | Value |
 |---|---|
-| Email | thestandardsolutions01@gmail.com (confirmed) |
+| Email | Domain mailboxes (info@, support@, privacy@, billing@, formations@, bookkeeping@, fpa@, developer@) — CR-006 |
 | Policies | From owner's "Policy and Guidelines" document — Terms, Privacy, Refund, Complaints & Service Delivery |
 | Client count | 140+ (confirmed by owner) |
 | Logo | Supplied — `brand/` (originals), `public/images/` (web) |
-| WhatsApp number | +92 324 344 8929 |
+| WhatsApp | Linked only, number never shown (CR-006) |
 | Public location | Islamabad, Pakistan |
 | Full address (policies only) | 76-B, Street 19, Gulzar-e-Quaid, Rawalpindi |
 | Registration no. | D483246-0 (sole proprietorship) |

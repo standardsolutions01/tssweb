@@ -31,6 +31,7 @@ const service: Service = {
     { title: 'Build & review', text: 'We build the model and review the assumptions with you.' },
     { title: 'Final delivery', text: 'You receive the final model, summary outputs and a walkthrough.' },
   ],
+  email: 'fpa',
   pricingNote: 'Fixed fee based on complexity, number of scenarios and forecast period.',
   faqs: [
     { q: 'What are pro forma financial statements?', a: 'Pro forma statements show what your financials would look like based on stated assumptions — for example a new funding round, a loan, a new product or an acquisition. They are forward-looking or adjusted figures, not audited historical results.' },

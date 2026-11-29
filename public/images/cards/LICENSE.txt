@@ -1,0 +1,8 @@
+Card logo files (visa.svg, mastercard.svg, amex.svg, unionpay.svg) are taken
+unmodified from the "payment-icons" package v1.2.1
+(https://github.com/muffinresearch/payment-icons), licensed under the
+Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/).
+
+The card brand names and logos are trademarks of their owners (Visa,
+Mastercard, American Express, UnionPay). They are shown only to tell clients
+which cards are accepted for payment.

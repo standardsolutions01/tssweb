@@ -211,7 +211,7 @@ To delete an old branch by hand: GitHub → tssweb → **Branches** (or **View a
 
 | Search Console says | What it means | What to do |
 |---|---|---|
-| **Page with redirect** (`http://…`, `www.…`) | Those addresses forward to the main address `https://thestandardsolutions.com/` | **Nothing** — this is correct |
+| **Page with redirect** (`http://…`, `www.…`) | Those addresses forward to the main address `https://thestandardsolutions.com/` | **Nothing** — this is correct. **Never click Validate fix** here: it will always say "Failed", because the redirects keep working as intended |
 | **Not found (404)** on `/cdn-cgi/l/email-protection` | Cloudflare's *Email Address Obfuscation* rewrites email links into a hidden link that Google can't open | Turn it **off** (8c), then **Validate fix** |
 | **Crawled – currently not indexed** | Google read the page but hasn't added it yet. Common for new websites | **Request indexing** (8d) and wait 1–3 weeks |
 | **Discovered – currently not indexed** | Google knows the page but hasn't read it yet | Wait; request indexing for important pages |

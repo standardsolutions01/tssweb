@@ -12,8 +12,8 @@
 | Tagline | *Simplifying your finances — one ledger at a time* |
 | One-line description | Company formation, bookkeeping and finance support — one partner from registration to reporting. |
 | Website | thestandardsolutions.com |
-| Email | thestandardsolutions01@gmail.com |
-| WhatsApp | +92 324 344 8929 |
+| Email | info@thestandardsolutions.com (general) · service mailboxes: formations@, bookkeeping@, fpa@, support@, billing@ |
+| WhatsApp | Use the WhatsApp link from the website. Don't print the phone number in public materials |
 | Location | Islamabad, Pakistan |
 | Markets | United Kingdom (primary) · UAE · Australia · United States · Pakistan |
 

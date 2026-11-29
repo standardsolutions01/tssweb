@@ -3,22 +3,32 @@
  * Layout for legal pages (Terms, Privacy, Refund, Complaints).
  * The wording comes from src/content/policies/<id>.md.
  * Tokens such as {{EMAIL}} are replaced with the details in src/config/site.ts.
+ * Each policy shows its own mailbox (CR-006): Privacy + Terms → privacy@,
+ * Refund → billing@, Complaints → support@. {{WHATSAPP}} = a chat link (no number shown).
  * The effective date is LEGAL.policiesLastUpdated in src/config/site.ts.
  */
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getEntry } from 'astro:content';
-import { CONTACT, LEGAL } from '../config/site';
+import { EMAILS, LEGAL, whatsappUrl } from '../config/site';
 
 interface Props { id: 'terms' | 'privacy' | 'refund-policy' | 'complaints'; }
 const { id } = Astro.props;
 const entry = await getEntry('policies', id);
 if (!entry) throw new Error(`Policy "${id}" not found in src/content/policies/`);
 
+const POLICY_EMAIL = {
+  terms: EMAILS.privacy,
+  privacy: EMAILS.privacy,
+  'refund-policy': EMAILS.billing,
+  complaints: EMAILS.support,
+} as const;
+const email = POLICY_EMAIL[id];
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tokens: Record<string, string> = {
-  '{{EMAIL}}': `<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`,
-  '{{PHONE}}': esc(CONTACT.phoneDisplay),
+  '{{EMAIL}}': `<a href="mailto:${esc(email)}">${esc(email)}</a>`,
+  '{{WHATSAPP}}': `<a href="${esc(whatsappUrl)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>`,
   '{{ADDRESS}}': esc(LEGAL.fullAddress),
   '{{PRINCIPAL}}': esc(LEGAL.proprietor),
 };
@@ -47,7 +57,7 @@ const others = [
       <aside class="who" aria-label="Business details">
         <p><strong>{LEGAL.tradingName}</strong> — {LEGAL.entityType}, registration no. {LEGAL.registrationNumber}</p>
         <p>{LEGAL.fullAddress}</p>
-        <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · {CONTACT.phoneDisplay}</p>
+        <p><a href={`mailto:${email}`}>{email}</a> · <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       </aside>
 
       <nav class="others" aria-label="Other policies">
