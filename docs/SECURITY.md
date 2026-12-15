@@ -18,7 +18,7 @@
 | **Safe external links** | Google Form, Calendar and WhatsApp open in a new tab with `noopener noreferrer`, so they cannot control our page | `ExternalLink.astro` + build check |
 | **No secrets in the repo** | `.gitignore` blocks `.env`, keys, PDFs, Word/Excel files and `private/` folders | `.gitignore` |
 | **Exact dependency versions** | Builds always use the same reviewed versions (`package-lock.json`) | `package.json` |
-| **Dependabot** | GitHub automatically proposes security updates every week | `.github/dependabot.yml` |
+| **Dependabot** | GitHub automatically proposes updates (monthly, max 2 open); they go live only as an approved `CR-###` | `.github/dependabot.yml` |
 | **Automatic build checks** | Every push is built and checked on GitHub before it can go live | `.github/workflows/build.yml` |
 | **Minimal CI permissions** | The GitHub build job can only *read* the code | workflow `permissions:` |
 | **Preview links hidden from Google** | `*.pages.dev` previews are marked `noindex` | `public/_headers` |
@@ -29,7 +29,12 @@
 1. **Never commit** passwords, API keys, tokens, client documents or personal data. The repo is **public**.
 2. Before adding any third-party tool (analytics, chat widget, embedded form), check it's really needed, then add its domain to the **Content-Security-Policy** in `public/_headers` deliberately.
 3. Install packages only from the official npm registry, with exact versions (`npm install --save-exact`). Avoid little-known packages.
-4. Merge Dependabot security PRs promptly after the build passes.
+4. Handle Dependabot updates as a normal change (`NEW CHANGE: Dependabot updates`): bundle them into one `CR-###`, prefer versions released at least 2 weeks ago, check `npm audit`, and confirm the built site is unchanged.
+
+### Known, accepted warnings (review when Dependabot proposes Astro updates)
+| Since | Package | Severity | Why accepted |
+|---|---|---|---|
+| 15 Dec 2026 (CR-007) | `css-what` (inside Astro's build-time SVG tool `svgo`) | Moderate | Runs only while building, on our own files; never in visitors' browsers. Fixed version (8.1+) isn't yet supported by Astro's tools; Dependabot will propose it when it is |
 5. Use the `ExternalLink` component for any link to another website.
 
 ---
