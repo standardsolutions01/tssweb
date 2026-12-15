@@ -4,6 +4,7 @@ One line per change. Newest at the top. How changes work: `docs/CHANGE-REQUESTS.
 
 | ID | Approved | Summary |
 |---|---|---|
+| CR-007 | 15 Dec 2026 | Dependabot updates: Astro 7.4.14, sitemap 3.7.7, GitHub build tools v7; website unchanged |
 | CR-006 | 29 Nov 2026 | Footer contact icons; domain emails replace Gmail; phone number hidden (WhatsApp linked); card logos on Pricing |
 | CR-005 | 9 Nov 2026 | GitHub Safety Protocol: local review, one upload per change, owner clicks merge, daily limits, backups |
 | CR-004 | 9 Nov 2026 | Search Console guide and branch tidy-up rules (documents only) |
