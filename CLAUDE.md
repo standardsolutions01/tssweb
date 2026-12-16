@@ -10,7 +10,7 @@
 # PART A — Current decisions (updated 2 November 2026)
 
 ## A1. Working with the owner
-- Owner: **Syed M. Armagham Zia** — not a developer. Explain every step in plain English, short bullets, tables, white space.
+- Owner: **the business owner** — not a developer. Explain every step in plain English, short bullets, tables, white space.
 - Never ask the owner to run terminal commands. Do all code work yourself.
 - Before anything goes live, give a short summary of what changed.
 - Never commit passwords, API keys, client files or private documents (**the repo is public**).
@@ -53,7 +53,7 @@
 - **Footer (CR-006):** columns brand · Services · Policies · Company; under Company a "Contact" heading with email + WhatsApp icon links and "Islamabad, Pakistan".
 - **Card payments (CR-006):** enabled through Safepay; Pricing page lists Visa, Mastercard, American Express, UnionPay (`PAYMENTS.cards`); the payment link is sent with each invoice.
 - **Button labels (CR-003):** "Book a Strategy Call" (Google Calendar) and "Let's Chat" (WhatsApp, same icon, no word "WhatsApp" on the button). **No "free" on any button**; descriptions may say "free 30-minute strategy call". Floating chat button is monochrome dark grey.
-- **About page:** written from the **company's perspective**, with a short leadership section for the founder's credentials.
+- **About page:** written from the **company's perspective**, with **no leadership section and no owner name or LinkedIn link anywhere on the site** (CR-008) until the owner asks to add them.
 - **Testimonials:** stored in `src/data/testimonials.ts` with `approved: false`. The section is hidden until at least one real, client-approved quote is set to `approved: true`.
 - **Policies:** Terms of Service, Privacy Policy, Refund Policy and Complaints Handling & Service Delivery come **word for word from the owner's "Policy and Guidelines" document** (`src/content/policies/`). Do not reword them. Only changes made: contact details are tokens (`{{EMAIL}}` etc.) so they match `site.ts`; the old 0336 number became the WhatsApp number; cross-references link to the other policy pages; and the Australia tax line was aligned with rule A6 (bookkeeping & advisory only).
 - **Client count:** "140+ clients" is confirmed by the owner (`SITE.clientsServed`). Do not use any other figure.
@@ -82,7 +82,7 @@ Banned wording · no phone number as text · no Gmail address · broken internal
 # PART B — Original build brief (reference)
 
 ## 1. About the owner (read first)
-- Owner: **Syed M. Armagham Zia** — not a developer. Explain every step in plain English, short bullets.
+- Owner: **the business owner** — not a developer. Explain every step in plain English, short bullets.
 - Never ask the owner to run terminal commands. Do all code work yourself.
 - Before anything goes live, give a short summary of what changed.
 - Never commit passwords, API keys, client files or private documents (repo is **public**).

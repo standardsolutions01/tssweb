@@ -57,4 +57,4 @@
 
 > *Hello GitHub Support,*
 > *This account (standardsolutions01) belongs to The Standard Solutions, a sole-proprietor accounting business in Islamabad, Pakistan. Its only purpose is our business website, thestandardsolutions.com (repository `tssweb`), hosted on Cloudflare Pages. Changes are prepared with Claude Code, Anthropic's AI coding assistant, under my direct supervision: I approve every change, and I merge each pull request myself. We limit uploads to a few per day and do not run bots, scrapers or bulk actions. Please review the account and let me know if anything needs to change on our side.*
-> *Thank you, Syed M. Armagham Zia*
+> *Thank you, [owner name]*
