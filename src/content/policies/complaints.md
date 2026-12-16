@@ -23,7 +23,7 @@ Please include your company name, the service concerned, and what went wrong.
 | Acknowledgement of your complaint | Within 3 business days |
 | Full response and proposed resolution | Within 15 business days |
 | Where a complaint is complex and needs longer | We tell you why, and give a revised date within the same 15 business days |
-| Escalation | Unresolved complaints are escalated to the principal, {{PRINCIPAL}} |
+| Escalation | Unresolved complaints are escalated to the principal |
 
 If we cannot resolve a complaint between us, it is handled under the Governing law and disputes clause in the [Terms of Service](/terms/).
 
