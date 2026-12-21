@@ -12,6 +12,8 @@
  *     new tab with rel="noopener noreferrer" (owner's rule + security).
  *  5. Owner's contact rules (CR-006) — no phone number shown as text
  *     (WhatsApp is linked, never printed) and no personal Gmail address.
+ *     Privacy (CR-008/CR-009) — no owner name, registration number or
+ *     full street address anywhere on the site.
  *  6. Unfinished placeholders — warns (does not fail) if "[PLACEHOLDER]"
  *     text is visible on any page.
  */
@@ -62,6 +64,9 @@ for (const file of files) {
   // 5. Contact rules: no phone number as visible text, no Gmail address anywhere
   if (/\+\s?92[\s\d-]{6,}|\b0?3\d{2}[\s-]?\d{7}\b|\b3\d{2}\s?\d{3}\s?\d{4}\b/.test(visibleText)) {
     errors.push(`${page}: a phone number is shown as text — link to WhatsApp instead (CR-006)`);
+  }
+  if (/Armagham|D483246|Gulzar|76-B|Rawalpindi/i.test(html)) {
+    errors.push(`${page}: personal details found (owner name, registration no. or street address) — not allowed on the website (CR-008/CR-009)`);
   }
   if (/gmail\.com/i.test(html)) {
     errors.push(`${page}: a Gmail address appears — use the @thestandardsolutions.com mailboxes (CR-006)`);

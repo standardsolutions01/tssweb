@@ -33,9 +33,9 @@
 |---|---|
 | Emails (CR-006) | Domain mailboxes only (`EMAILS` in `site.ts`): **info@** contact page + footer · **privacy@** Privacy Policy + Terms · **billing@** Refund Policy + invoice questions · **support@** Complaints + fallback for any service · **formations@** / **bookkeeping@** / **fpa@** per service on the Pricing page · **developer@** security.txt. The Gmail address must NOT appear anywhere (build check) |
 | WhatsApp (CR-006) | **Linked only, never shown as text** — no phone number anywhere on the site (build check). Number lives only in `site.ts` → `whatsappDigits` |
-| Public location | Islamabad, Pakistan (**full address only on Privacy/Terms pages**) |
-| Full address (policies only) | 76-B, Street 19, Gulzar-e-Quaid, Rawalpindi, Pakistan |
-| Legal form | Sole proprietorship, registration no. D483246-0 |
+| Location shown | **Islamabad, Pakistan only** — everywhere, policies included (CR-009) |
+| Full address, registration no., owner's name | **Never on the website** (CR-009) — they go on invoices and contracts only (build check) |
+| Legal form | Sole proprietorship (not shown on the website) |
 | Booking link | Google Calendar — always opens in a new tab |
 | Enquiry form | Google Form — always opens in a new tab (owner edits the form in Google) |
 | Social links | None yet (website only) |

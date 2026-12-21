@@ -15,7 +15,7 @@
 | Cards listed on the Pricing page | `src/config/site.ts` → `PAYMENTS.cards` | 1 min |
 | Booking (Calendar) or enquiry (Form) link | `src/config/site.ts` → `LINKS` | 1 min |
 | Add LinkedIn / Facebook / Instagram | `src/config/site.ts` → `LINKS` (leave `''` to hide) | 1 min |
-| Address / registration no. on policies | `src/config/site.ts` → `LEGAL` | 1 min |
+| Business name on policies | `src/config/site.ts` → `LEGAL` (address and registration no. are not shown — CR-009) | 1 min |
 | Turn on Safepay card payments | `src/config/site.ts` → `PAYMENTS` | 1 min |
 | Footer disclaimer | `src/config/site.ts` → `DISCLAIMER` | 1 min |
 | **Brand colours** | `src/styles/global.css` → `:root` block at the top | **2 min** |

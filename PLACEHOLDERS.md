@@ -23,8 +23,7 @@
 | Logo | Supplied — `brand/` (originals), `public/images/` (web) |
 | WhatsApp | Linked only, number never shown (CR-006) |
 | Public location | Islamabad, Pakistan |
-| Full address (policies only) | 76-B, Street 19, Gulzar-e-Quaid, Rawalpindi |
-| Registration no. | D483246-0 (sole proprietorship) |
+| Full address / registration no. | Not shown on the website (CR-009) — on invoices and contracts only |
 | Booking link | Google Calendar (new tab) |
 | Enquiry form | Google Form (new tab) |
 | Prices | "Contact for pricing" on every service (by decision — no prices published) |

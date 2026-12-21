@@ -56,19 +56,19 @@ export const CONTACT = {
   whatsappDigits: '923243448929',
   /** Message pre-filled when someone taps the WhatsApp button */
   whatsappMessage: 'Hello TSS, I would like to discuss your services.',
-  /** Public location (the full address is ONLY used in the policies) */
+  /** Public location — the only location shown on the website (CR-009) */
   locationPublic: 'Islamabad, Pakistan',
   city: 'Islamabad',
   countryCode: 'PK',
 };
 
-/** Legal details — used ONLY on the Privacy Policy and Terms pages */
+/**
+ * Legal details shown on the policy pages (CR-009).
+ * The owner's name, registration number and full address are NOT shown on
+ * the website — they go on invoices and contracts only. Do not add them here.
+ */
 export const LEGAL = {
   tradingName: 'The Standard Solutions',
-  entityType: 'sole proprietorship',
-  proprietor: 'Syed M. Armagham Zia',
-  registrationNumber: 'D483246-0',
-  fullAddress: '76-B, Street 19, Gulzar e Quaid, Rawalpindi, Pakistan',
   /** Shown as "Effective date" on the policies — change when policies change */
   policiesLastUpdated: '2 November 2026',
 };
