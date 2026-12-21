@@ -46,7 +46,7 @@
 ## 4. Backups (so a lock-out never costs work)
 
 - After every change goes live, Claude sends you a **backup zip** of the whole project (full history included) **in the chat — no GitHub activity**.
-- Save it in one Google Drive folder, e.g. **"TSS Website Backups"**. Keep at least the last 3.
+- Save it in one Google Drive folder, e.g. **"TSS Website Backups"**. Keep **only the latest 3** zips and delete older ones — each zip already contains the full history of every earlier change.
 - The live website is hosted by Cloudflare and **stays online** even if GitHub is unavailable.
 
 ## 5. If GitHub ever locks the account again

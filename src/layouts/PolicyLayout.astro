@@ -10,7 +10,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getEntry } from 'astro:content';
-import { EMAILS, LEGAL, whatsappUrl } from '../config/site';
+import { CONTACT, EMAILS, LEGAL, whatsappUrl } from '../config/site';
 
 interface Props { id: 'terms' | 'privacy' | 'refund-policy' | 'complaints'; }
 const { id } = Astro.props;
@@ -29,8 +29,6 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const tokens: Record<string, string> = {
   '{{EMAIL}}': `<a href="mailto:${esc(email)}">${esc(email)}</a>`,
   '{{WHATSAPP}}': `<a href="${esc(whatsappUrl)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>`,
-  '{{ADDRESS}}': esc(LEGAL.fullAddress),
-  '{{PRINCIPAL}}': esc(LEGAL.proprietor),
 };
 let html = entry.rendered?.html ?? '';
 for (const [token, value] of Object.entries(tokens)) html = html.split(token).join(value);
@@ -55,8 +53,8 @@ const others = [
       <div class="prose" set:html={html} />
 
       <aside class="who" aria-label="Business details">
-        <p><strong>{LEGAL.tradingName}</strong> — {LEGAL.entityType}, registration no. {LEGAL.registrationNumber}</p>
-        <p>{LEGAL.fullAddress}</p>
+        <p><strong>{LEGAL.tradingName}</strong></p>
+        <p>{CONTACT.locationPublic}</p>
         <p><a href={`mailto:${email}`}>{email}</a> · <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       </aside>
 

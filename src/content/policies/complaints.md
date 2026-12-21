@@ -12,7 +12,6 @@ If something has gone wrong, contact us directly and we will deal with it.
 |---|---|
 | Email | {{EMAIL}} |
 | WhatsApp | {{WHATSAPP}} |
-| Post | {{ADDRESS}} |
 
 Please include your company name, the service concerned, and what went wrong.
 
